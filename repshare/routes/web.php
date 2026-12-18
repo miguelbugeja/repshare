@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -72,4 +73,8 @@ Route::middleware('auth')->group(function(){
     // Change Password
     Route::put('/profile/change-password', [ProfileController::class, 'changePassword'])
         ->name('profile.password.update');
+
+    // Exercises Index Page
+    Route::get('/exercises', [ExerciseController::class, 'index'])
+        ->name('exercise.index');
 });
