@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\WorkoutController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -49,11 +50,6 @@ Route::middleware('auth')->group(function(){
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout.user');
 
-    // My Workouts Page
-    Route::get('/my-workouts', [AuthController::class, function() {
-        return view('workouts.index');
-    }])->name('workouts.index');
-
     // Profile Page
     Route::get('/profile', [ProfileController::class, 'show'])
         ->name('profile.show');
@@ -77,6 +73,14 @@ Route::middleware('auth')->group(function(){
     // Exercises Index Page
     Route::get('/exercises', [ExerciseController::class, 'index'])
         ->name('exercise.index');
+
+    // Workouts Index Page
+    Route::get('/workouts', [WorkoutController::class, 'index'])
+        ->name('workouts.index');
+
+    // User Workouts Page
+    Route::get('/workouts/{id}', [WorkoutController::class, 'myWorkouts'])
+        ->name('workouts.index.user');
 });
 
 Route::middleware(['auth', 'admin'])->group(function() {
