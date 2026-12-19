@@ -35,4 +35,27 @@ class ExerciseController extends Controller
         return redirect('/exercises')
             ->with('success', 'Exercise created successfully!');;
     }
+
+    public function showEditExercise(int $id){
+        $exercise = Exercise::findOrFail($id);
+        $muscleGroups = MuscleGroup::orderBy('name')->get();
+        
+        return view('exercises.edit', compact('exercise', 'muscleGroups'));
+    }
+
+    public function editExercise(Request $request, int $id){
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'muscle_group_id' => ['required', 'integer', 'exists:muscle_groups,id'],
+            'description' => ['nullable', 'string', 'max:255'],
+            'equipment' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $exercise = Exercise::findOrFail($id);
+
+        $exercise->update($validated);
+
+        return redirect('/exercises')
+            ->with('success', 'Exercise "' . $validated['name'] .'" updated successfully!');;
+    }
 }

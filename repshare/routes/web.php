@@ -87,4 +87,12 @@ Route::middleware('auth')->group(function(){
     // Create Exercise
     Route::post('/exercises/create', [ExerciseController::class, 'createExercise'])
         ->name('exercise.create');
+
+    // Edit Exercise Page
+    Route::get('exercises/{id}/edit', [ExerciseController::class, 'showEditExercise'])
+        ->name('exercise.edit.show');
+
+    // Edit Exercise
+    Route::put('exercises/{id}/edit', [ExerciseController::class, 'editExercise'])
+        ->name('exercise.edit');
 });
