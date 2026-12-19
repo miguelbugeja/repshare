@@ -61,7 +61,7 @@ class ExerciseController extends Controller
 
     public function manageExercises(){
         $exercises = Exercise::with('muscleGroup')
-            ->orderBy('muscle_group_id')
+            ->orderBy('id')
             ->paginate(10);
 
         return view('exercises.admin', compact('exercises'));

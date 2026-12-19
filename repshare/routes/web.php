@@ -17,9 +17,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Home Page
-Route::get('/', function () {
-    return view('home');
-});
+    Route::get('/', function () {
+        return view('home');
+    });
 
 // Unauthenticated Routes
 Route::middleware('guest')->group(function(){
@@ -77,9 +77,9 @@ Route::middleware('auth')->group(function(){
     // Exercises Index Page
     Route::get('/exercises', [ExerciseController::class, 'index'])
         ->name('exercise.index');
+});
 
-    // TODO: Make the following routes ADMIN-ONLY
-
+Route::middleware(['auth', 'admin'])->group(function() {
     // Admin Exercises Page
     Route::get('/exercises/admin', [ExerciseController::class, 'manageExercises'])
         ->name('exercise.admin');

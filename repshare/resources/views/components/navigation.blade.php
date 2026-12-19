@@ -1,4 +1,3 @@
-
 <nav class="navbar navbar-expand-lg navbar-light">
     <div class="container">
 
@@ -24,6 +23,18 @@
                     <li class="nav-item">
                         <a href="{{ route('workouts.index') }}" class="nav-link">My Workouts</a>
                     </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('exercise.index') }}" class="nav-link">Browse Exercises</a>
+                    </li>
+
+                    @if (auth()->user()->role->name === 'Admin')
+
+                        <li class="nav-item">
+                            <a href="{{ route('exercise.admin') }}" class="nav-link">Manage Exercises</a>
+                        </li>
+
+                    @endif
                 @endauth
             </ul>
 
