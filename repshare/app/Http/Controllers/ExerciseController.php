@@ -8,12 +8,28 @@ use Illuminate\Http\Request;
 
 class ExerciseController extends Controller
 {
-    public function index(){
-        $exercises = Exercise::with('muscleGroup')
-            ->orderBy('muscle_group_id')
-            ->paginate(10);
+    public function index(Request $request)
+    {
+        $query = Exercise::with('muscleGroup');
 
-        return view('exercises.index', compact('exercises'));
+        // Search exercises by name
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        // Filter exercises by muscle group
+        if ($request->filled('muscle_group_id')) {
+            $query->where('muscle_group_id', $request->muscle_group_id);
+        }
+
+        $exercises = $query->orderBy('name')->paginate(10);
+
+        $muscleGroups = MuscleGroup::orderBy('name')->get();
+
+        // Preserve filters when navigating between pages
+        $exercises->appends($request->query());
+
+        return view('exercises.index', compact('exercises', 'muscleGroups'));
     }
 
     public function showCreateExercise(){
