@@ -3,15 +3,36 @@
 namespace App\Http\Controllers;
 
 use App\Models\Exercise;
+use App\Models\MuscleGroup;
 use Illuminate\Http\Request;
 
 class ExerciseController extends Controller
 {
     public function index(){
         $exercises = Exercise::with('muscleGroup')
-            ->orderBy('name')
+            ->orderBy('muscle_group_id')
             ->paginate(10);
 
         return view('exercises.index', compact('exercises'));
+    }
+
+    public function showCreateExercise(){
+        $muscleGroups = MuscleGroup::orderBy('name')->get();
+
+        return view('exercises.create', compact('muscleGroups'));
+    }
+
+    public function createExercise(Request $request){
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'muscle_group_id' => ['required', 'integer', 'exists:muscle_groups,id'],
+            'description' => ['nullable', 'string', 'max:255'],
+            'equipment' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        Exercise::create($validated);
+
+        return redirect('/exercises')
+            ->with('success', 'Exercise created successfully!');;
     }
 }

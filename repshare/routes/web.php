@@ -77,4 +77,14 @@ Route::middleware('auth')->group(function(){
     // Exercises Index Page
     Route::get('/exercises', [ExerciseController::class, 'index'])
         ->name('exercise.index');
+
+    // TODO: Make the following routes ADMIN-ONLY
+
+    // Create Exercise Page
+    Route::get('/exercises/create', [ExerciseController::class, 'showCreateExercise'])
+        ->name('exercise.create.show');
+
+    // Create Exercise
+    Route::post('/exercises/create', [ExerciseController::class, 'createExercise'])
+        ->name('exercise.create');
 });
