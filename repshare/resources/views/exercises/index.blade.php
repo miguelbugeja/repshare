@@ -6,12 +6,6 @@
     <div class="container">
         <h1 class="mb-4">Exercises</h1>
 
-        @if (session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                {{ session('success') }}
-            </div>
-        @endif
-
         <div class="row">
             @forelse ($exercises as $exercise)
                 <div class="col-md-6 col-lg-4 mb-4">

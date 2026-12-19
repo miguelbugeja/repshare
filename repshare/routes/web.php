@@ -80,6 +80,10 @@ Route::middleware('auth')->group(function(){
 
     // TODO: Make the following routes ADMIN-ONLY
 
+    // Admin Exercises Page
+    Route::get('/exercises/admin', [ExerciseController::class, 'manageExercises'])
+        ->name('exercise.admin');
+
     // Create Exercise Page
     Route::get('/exercises/create', [ExerciseController::class, 'showCreateExercise'])
         ->name('exercise.create.show');
@@ -95,4 +99,8 @@ Route::middleware('auth')->group(function(){
     // Edit Exercise
     Route::put('exercises/{id}/edit', [ExerciseController::class, 'editExercise'])
         ->name('exercise.edit');
+
+    // Delete Exercise
+    Route::delete('exercise/{id}/delete', [ExerciseController::class, 'deleteExercise'])
+        ->name('exercise.delete');
 });

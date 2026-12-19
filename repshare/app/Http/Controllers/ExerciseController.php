@@ -32,7 +32,7 @@ class ExerciseController extends Controller
 
         Exercise::create($validated);
 
-        return redirect('/exercises')
+        return redirect('/exercises/admin')
             ->with('success', 'Exercise created successfully!');;
     }
 
@@ -55,7 +55,24 @@ class ExerciseController extends Controller
 
         $exercise->update($validated);
 
-        return redirect('/exercises')
+        return redirect('/exercises/admin')
             ->with('success', 'Exercise "' . $validated['name'] .'" updated successfully!');;
+    }
+
+    public function manageExercises(){
+        $exercises = Exercise::with('muscleGroup')
+            ->orderBy('muscle_group_id')
+            ->paginate(10);
+
+        return view('exercises.admin', compact('exercises'));
+    }
+
+    public function deleteExercise(int $id){
+        $exercise = Exercise::findOrFail($id);
+
+        $exercise->delete();
+
+        return redirect('/exercises/admin')
+            ->with('success', $exercise->name . ' deleted successfully!');
     }
 }
