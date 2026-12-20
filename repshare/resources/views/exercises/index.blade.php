@@ -33,7 +33,7 @@
 
         <div class="row">
             @forelse ($exercises as $exercise)
-                <div class="col-md-6 col-lg-4 mb-4">
+                <div class="col-md-6 col-lg-4 mb-4 d-flex">
                     <x-card title="{{ $exercise->name }}">
                         <p>
                             <strong>Muscle Group:</strong>

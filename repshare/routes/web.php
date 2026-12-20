@@ -113,6 +113,10 @@ Route::middleware('auth')->group(function(){
     // Remove Exercise from Workout
     Route::delete('/workouts/{id}/exercises/{exerciseId}', [WorkoutController::class, 'removeExercise'])
         ->name('workouts.exercises.remove');
+
+    // Workout Details Page
+    Route::get('/workouts/{id}/details', [WorkoutController::class, 'showDetails'])
+        ->name('workouts.details');
 });
 
 Route::middleware(['auth', 'admin'])->group(function() {

@@ -164,4 +164,17 @@ class WorkoutController extends Controller
 
         return back()->with('success', 'Exercise removed successfully!');
     }
+
+    public function showDetails(int $id){
+        $workout = Workout::with('user')
+            ->with([
+                'workoutExercises' => function ($query) {
+                    $query->orderBy('position');
+                },
+                'workoutExercises.exercise'
+            ])
+            ->findOrFail($id);
+
+        return view('workouts.details', compact('workout'));
+    }
 }

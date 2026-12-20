@@ -18,18 +18,28 @@
 
         <div class="row">
             @forelse ($user_workouts as $workout)
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <x-card title="{{ $workout->name }} ({{ $workout->is_public ? 'Public' : 'Private' }})">
+                <div class="col-md-6 col-lg-4 mb-4 d-flex">
+                    <x-card title="{{ $workout->name }} ({{ $workout->is_public ? 'Public' : 'Private' }})" class="w-100">
 
                         <p>
                             <strong>Description:</strong>
                             {{ $workout->description ?? 'Not provided' }}
                         </p>
 
-                        <div class="text-right mt-3">
-                            <a href="{{ route('workouts.edit.show', $workout->id) }}" class="btn btn-primary btn-sm w-100">
-                                Edit Workout
-                            </a>
+                        <div class="mt-auto">
+
+                            <div class="mt-3">
+                                <a href="{{ route('workouts.edit.show', $workout->id) }}" class="btn btn-primary btn-sm w-100">
+                                    Edit Workout
+                                </a>
+                            </div>
+
+                            <div class="mt-3">
+                                <a href="{{ route('workouts.details', $workout->id) }}" class="btn btn-secondary btn-sm w-100">
+                                    View Details
+                                </a>
+                            </div>
+
                         </div>
                     </x-card>
                 </div>

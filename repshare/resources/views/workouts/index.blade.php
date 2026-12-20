@@ -20,7 +20,7 @@
 
         <div class="row">
             @forelse ($workouts as $workout)
-                <div class="col-md-6 col-lg-4 mb-4">
+                <div class="col-md-6 col-lg-4 mb-4 d-flex">
                     <x-card title="{{ $workout->name }}">
 
                         <p>
@@ -32,6 +32,16 @@
                             <strong>Description:</strong>
                             {{ $workout->description ?? 'Not provided' }}
                         </p>
+
+                        <div class="mt-auto">
+
+                            <div class="mt-3">
+                                <a href="{{ route('workouts.details', $workout->id) }}" class="btn btn-secondary btn-sm w-100">
+                                    View Details
+                                </a>
+                            </div>
+
+                        </div>
                     </x-card>
                 </div>
             @empty
