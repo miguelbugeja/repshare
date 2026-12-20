@@ -22,7 +22,7 @@ class ExerciseController extends Controller
             $query->where('muscle_group_id', $request->muscle_group_id);
         }
 
-        $exercises = $query->orderBy('name')->paginate(10);
+        $exercises = $query->orderBy('name')->paginate(9);
 
         $muscleGroups = MuscleGroup::orderBy('name')->get();
 
@@ -49,7 +49,7 @@ class ExerciseController extends Controller
         Exercise::create($validated);
 
         return redirect('/exercises/admin')
-            ->with('success', 'Exercise created successfully!');;
+            ->with('success', 'Exercise created successfully!');
     }
 
     public function showEditExercise(int $id){

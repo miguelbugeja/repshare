@@ -4,8 +4,11 @@
 
 @section('content')
 
-        <div class="container">
-        <h1 class="mb-4">Workouts</h1>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="mb-0">Workouts</h1>
+            <a href="{{ route('workouts.create.show') }}" class="btn btn-success">Create Workout</a>
+        </div>
 
         
         <x-search-filter
@@ -21,13 +24,20 @@
                     <x-card title="{{ $workout->name }}">
 
                         <p>
+                            <strong>Created by </strong>
+                            {{ $workout->user->username }}.
+                        </p>
+
+                        <p>
                             <strong>Description:</strong>
                             {{ $workout->description ?? 'Not provided' }}
                         </p>
                     </x-card>
                 </div>
             @empty
-                <p>No workouts have been added yet.</p>
+                <div class="col-12">
+                    <p>No workouts found.</p>
+                </div>
             @endforelse
         </div>
 

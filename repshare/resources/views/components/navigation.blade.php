@@ -21,7 +21,7 @@
             <ul class="navbar-nav">
                 @auth
                     <li class="nav-item">
-                        <a href="{{ route('workouts.index.user', auth()->id()) }}" class="nav-link">My Workouts</a>
+                        <a href="{{ route('workouts.my') }}" class="nav-link">My Workouts</a>
                     </li>
 
                     <li class="nav-item">

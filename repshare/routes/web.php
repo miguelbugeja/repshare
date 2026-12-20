@@ -78,9 +78,17 @@ Route::middleware('auth')->group(function(){
     Route::get('/workouts', [WorkoutController::class, 'index'])
         ->name('workouts.index');
 
+    // Create Workout Page
+    Route::get('workouts/create', [WorkoutController::class, 'showCreateWorkout'])
+        ->name('workouts.create.show');
+
+    // Create Workout
+    Route::post('workouts/create', [WorkoutController::class, 'createWorkout'])
+        ->name('workouts.create');
+
     // User Workouts Page
-    Route::get('/workouts/{id}', [WorkoutController::class, 'myWorkouts'])
-        ->name('workouts.index.user');
+    Route::get('/workouts/my', [WorkoutController::class, 'myWorkouts'])
+        ->name('workouts.my');
 });
 
 Route::middleware(['auth', 'admin'])->group(function() {
