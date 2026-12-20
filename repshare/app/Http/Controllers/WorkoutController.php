@@ -22,7 +22,11 @@ class WorkoutController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
-        $workouts = $query->orderBy('name')->paginate(9);
+        $workouts = $query
+            ->withCount('favouritedBy')
+            ->orderByDesc('favourited_by_count')
+            ->orderBy('name')
+            ->paginate(9);
 
         // Preserve search when navigating between pages
         $workouts->appends($request->query());
@@ -33,9 +37,16 @@ class WorkoutController extends Controller
     public function myWorkouts(){
         $user_workouts = Workout::where('user_id', auth()->id())
             ->orderBy('created_at')
-            ->paginate(9);
+            ->paginate(9, ['*'], 'user_page');
 
-        return view('workouts.myworkouts', compact('user_workouts'));
+        $favourited_workouts = auth()->user()
+            ->favouriteWorkouts()
+            ->withCount('favouritedBy')
+            ->orderByDesc('favourited_by_count')
+            ->orderBy('name')
+            ->paginate(9, ['*'], 'favourites_page');
+
+        return view('workouts.myworkouts', compact('user_workouts', 'favourited_workouts'));
     }
 
     public function showCreateWorkout(){
@@ -173,8 +184,26 @@ class WorkoutController extends Controller
                 },
                 'workoutExercises.exercise'
             ])
+            ->withCount('favouritedBy')
             ->findOrFail($id);
 
         return view('workouts.details', compact('workout'));
+    }
+
+    public function favourite(int $id){
+        $workout = Workout::where('is_public', true)
+            ->findOrFail($id);
+
+        auth()->user()->favouriteWorkouts()->syncWithoutDetaching([$workout->id]);
+
+        return back()->with('success', 'Workout added to favourites!');
+    }
+
+    public function unfavourite(int $id){
+        $workout = Workout::findOrFail($id);
+
+        auth()->user()->favouriteWorkouts()->detach($workout->id);
+
+        return back()->with('success', 'Workout removed from favourites!');
     }
 }

@@ -30,7 +30,7 @@ class Workout extends Model
     public function favouritedBy(): BelongsToMany{
         return $this->belongsToMany(
             User::class,
-            'favourite_workouts',
+            'workout_favourites',
         )->withTimestamps();
     }
 }

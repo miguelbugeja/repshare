@@ -33,6 +33,11 @@
                             {{ $workout->description ?? 'Not provided' }}
                         </p>
 
+                        <p>Favourited by
+                            {{ $workout->favourited_by_count}}
+                            {{ $workout->favourited_by_count == 1 ? 'user' : 'users' }}.
+                        </p>
+
                         <div class="mt-auto">
 
                             <div class="mt-3">
@@ -40,6 +45,27 @@
                                     View Details
                                 </a>
                             </div>
+
+                            @if (auth()->check())
+                                @if (auth()->user()->favouriteWorkouts->contains($workout->id))
+                                    <form method="POST" action="{{ route('workouts.unfavourite', $workout->id) }}">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" class="btn btn-danger w-100 mt-2">
+                                            Remove from Favourites
+                                        </button>
+                                    </form>
+                                @else
+                                    <form method="POST" action="{{ route('workouts.favourite', $workout->id) }}">
+                                        @csrf
+
+                                        <button type="submit" class="btn btn-outline-danger w-100 mt-2">
+                                            Add to Favourites
+                                        </button>
+                                    </form>
+                                @endif
+                            @endif
 
                         </div>
                     </x-card>

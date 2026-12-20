@@ -12,6 +12,11 @@
 
                     <p><strong>Created by</strong> {{ $workout->user->username }} - {{ $workout->is_public ? 'Public' : 'Private' }}.</p>
 
+                    <p>Favourited by
+                        {{ $workout->favourited_by_count}}
+                        {{ $workout->favourited_by_count == 1 ? 'user' : 'users' }}.
+                    </p>
+
                     <p><strong>Description:</strong> {{ $workout->description }}</p>
 
                     <p><strong>Total Sets:</strong> {{ $workout->workoutExercises->sum('sets') }} Sets.</p>

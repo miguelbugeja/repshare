@@ -117,6 +117,14 @@ Route::middleware('auth')->group(function(){
     // Workout Details Page
     Route::get('/workouts/{id}/details', [WorkoutController::class, 'showDetails'])
         ->name('workouts.details');
+
+    // Favourite Workout
+    Route::post('/workouts/{id}/favourite', [WorkoutController::class, 'favourite'])
+        ->name('workouts.favourite');
+
+    // Unfavourite Workout
+    Route::delete('/workouts/{id}/favourite', [WorkoutController::class, 'unfavourite'])
+        ->name('workouts.unfavourite');
 });
 
 Route::middleware(['auth', 'admin'])->group(function() {
