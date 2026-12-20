@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Exercise;
 use App\Models\Workout;
+use App\Models\WorkoutExercise;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class WorkoutController extends Controller
 {
@@ -46,7 +49,7 @@ class WorkoutController extends Controller
             'is_public' => ['nullable', 'boolean'],
         ]);
 
-        $workout = Workout::create([
+        Workout::create([
             'user_id' => auth()->id(),
             'name' => $validated['name'],
             'description' => $validated['description'] ?? null,
@@ -55,5 +58,110 @@ class WorkoutController extends Controller
 
         return redirect('/workouts/my')
             ->with('success', 'Workout created successfully!');
+    }
+
+    public function showEditWorkout(int $id){
+        $workout = Workout::where('user_id', auth()->id())
+            ->with([
+                'workoutExercises' => function ($query) {
+                    $query->orderBy('position');
+                },
+                'workoutExercises.exercise'
+            ])
+            ->findOrFail($id);
+
+        $exercises = Exercise::orderBy('name')->get();
+
+        return view('workouts.edit', compact('workout', 'exercises'));
+    }
+
+    public function editWorkout(int $id, Request $request){
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:255'],
+            'is_public' => ['nullable', 'boolean'],
+        ]);
+
+        $workout = Workout::where('user_id', auth()->id())
+            ->findOrFail($id);
+
+        $workout->update([
+            'user_id' => auth()->id(),
+            'name' => $validated['name'],
+            'description' => $validated['description'] ?? null,
+            'is_public' => $request->boolean('is_public'),
+        ]);
+
+        return redirect('/workouts/my')
+            ->with('success', 'Workout "' . $validated['name'] .'" updated successfully!');;
+    }
+
+    public function deleteWorkout(int $id){
+        $workout = Workout::where('user_id', auth()->id())
+            ->findOrFail($id);
+
+        $workout->delete();
+
+        return redirect('/workouts/my')
+            ->with('success', $workout->name . ' deleted successfully!');
+    }
+
+    public function addExercise(int $id, Request $request){
+        $workout = Workout::where('user_id', auth()->id())
+            ->findOrFail($id);
+
+        $validated = $request->validate([
+            'exercise_id' => ['required', 'integer', 'exists:exercises,id'],
+            'sets' => ['required', 'integer', 'min:1'],
+            'reps' => ['required', 'integer', 'min:1'],
+            'position' => ['required', 'integer', 'min:1', Rule::unique('workout_exercises', 'position')->where('workout_id', $workout->id)],
+        ]);
+
+        $alreadyExists = WorkoutExercise::where('workout_id', $workout->id)
+            ->where('exercise_id', $validated['exercise_id'])
+            ->exists();
+
+        if ($alreadyExists) {
+            return back()->with('error', 'This exercise is already in your workout.');
+        }
+
+        WorkoutExercise::create([
+            'workout_id' => $workout->id,
+            ...$validated,
+        ]);
+
+        return back()->with('success', 'Exercise added successfully!');
+    }
+
+    public function editExercise(int $id, int $exerciseId, Request $request){
+        $workout = Workout::where('user_id', auth()->id())
+            ->findOrFail($id);
+
+        $workoutExercise = WorkoutExercise::where('workout_id', $workout->id)
+            ->where('exercise_id', $exerciseId)
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'sets' => ['required', 'integer', 'min:1'],
+            'reps' => ['required', 'integer', 'min:1'],
+            'position' => ['required', 'integer', 'min:1', Rule::unique('workout_exercises', 'position')->where('workout_id', $workout->id)->ignore($workoutExercise->id)],
+        ]);
+
+        $workoutExercise->update($validated);
+
+        return back()->with('success', 'Exercise updated successfully!');
+    }
+
+    public function removeExercise(int $id, int $exerciseId){
+        $workout = Workout::where('user_id', auth()->id())
+            ->findOrFail($id);
+
+        $workoutExercise = WorkoutExercise::where('workout_id', $workout->id)
+            ->where('exercise_id', $exerciseId)
+            ->firstOrFail();
+
+         $workoutExercise->delete();
+
+        return back()->with('success', 'Exercise removed successfully!');
     }
 }

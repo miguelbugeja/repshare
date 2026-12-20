@@ -22,7 +22,7 @@
                             @enderror
                         </div>
 
-                         <div class="form-group mb-3">
+                        <div class="form-group mb-3">
                             <label for="description" class="form-label">Description</label>
                             <textarea
                                 name="description"

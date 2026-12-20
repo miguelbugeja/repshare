@@ -89,6 +89,30 @@ Route::middleware('auth')->group(function(){
     // User Workouts Page
     Route::get('/workouts/my', [WorkoutController::class, 'myWorkouts'])
         ->name('workouts.my');
+
+    // Edit Workout Page
+    Route::get('/workouts/{id}/edit', [WorkoutController::class, 'showEditWorkout'])
+        ->name('workouts.edit.show');
+
+    // Edit Workout
+    Route::put('/workouts/{id}/edit', [WorkoutController::class, 'editWorkout'])
+        ->name('workouts.edit');
+
+    // Delete Workout
+    Route::delete('/workouts/{id}/delete', [WorkoutController:: class, 'deleteWorkout'])
+        ->name('workouts.delete');
+
+    // Add Exercise to Workout
+    Route::post('/workouts/{id}/exercises', [WorkoutController::class, 'addExercise'])
+        ->name('workouts.exercises.add');
+
+    // Update Exercise Sets, Reps, and Position
+    Route::put('/workouts/{id}/exercises/{exerciseId}', [WorkoutController::class, 'editExercise'])
+        ->name('workouts.exercises.edit');
+
+    // Remove Exercise from Workout
+    Route::delete('/workouts/{id}/exercises/{exerciseId}', [WorkoutController::class, 'removeExercise'])
+        ->name('workouts.exercises.remove');
 });
 
 Route::middleware(['auth', 'admin'])->group(function() {

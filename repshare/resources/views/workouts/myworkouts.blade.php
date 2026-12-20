@@ -25,6 +25,12 @@
                             <strong>Description:</strong>
                             {{ $workout->description ?? 'Not provided' }}
                         </p>
+
+                        <div class="text-right mt-3">
+                            <a href="{{ route('workouts.edit.show', $workout->id) }}" class="btn btn-primary btn-sm w-100">
+                                Edit Workout
+                            </a>
+                        </div>
                     </x-card>
                 </div>
             @empty
