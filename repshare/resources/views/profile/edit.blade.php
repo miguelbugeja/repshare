@@ -21,6 +21,7 @@
                                 id="name"
                                 class="form-control"
                                 value="{{ old('name', $user->name) }}"
+                                required
                             >
                             @error('name')
                                 <small class="text-danger">{{ $message }}</small>
@@ -35,6 +36,7 @@
                                 id="username"
                                 class="form-control"
                                 value="{{ old('username', $user->username) }}"
+                                required
                             >
                             @error('username')
                                 <small class="text-danger">{{ $message }}</small>
@@ -49,6 +51,7 @@
                                 id="email"
                                 class="form-control"
                                 value="{{ old('email', $user->email) }}"
+                                required
                             >
                             @error('email')
                                 <small class="text-danger">{{ $message }}</small>

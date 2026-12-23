@@ -16,7 +16,8 @@
                             <label for="name">Exercise Name</label>
                             <input type="text" name="name" id="name"
                                 class="form-control"
-                                value="{{ old('name') }}">
+                                value="{{ old('name') }}"
+                                required>
                             @error('name')
                                 <small class="text-danger">{{ $message }}</small>
                             @enderror
@@ -27,7 +28,7 @@
                                 Muscle Group
                             </label>
 
-                            <select name="muscle_group_id" id="muscle_group_id" class="form-select">
+                            <select name="muscle_group_id" id="muscle_group_id" class="form-select" required>
                                 <option value="">Select a muscle group</option>
 
                                 @foreach ($muscleGroups as $muscleGroup)

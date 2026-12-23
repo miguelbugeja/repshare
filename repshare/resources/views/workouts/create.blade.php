@@ -16,7 +16,8 @@
                             <label for="name">Workout Name</label>
                             <input type="text" name="name" id="name"
                                 class="form-control"
-                                value="{{ old('name') }}">
+                                value="{{ old('name') }}"
+                                required>
                             @error('name')
                                 <small class="text-danger">{{ $message }}</small>
                             @enderror

@@ -20,6 +20,7 @@
                                 class="form-control"
                                 value="{{ old('username') }}"
                                 autofocus
+                                required
                             >
 
                             @error('username')
@@ -34,6 +35,7 @@
                                 name="password"
                                 id="password"
                                 class="form-control"
+                                required
                             >
 
                             @error('password')

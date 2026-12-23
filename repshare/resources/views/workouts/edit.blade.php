@@ -46,6 +46,7 @@
                                 id="name"
                                 class="form-control"
                                 value="{{ old('name', $workout->name) }}"
+                                required
                             >
                             @error('name')
                                 <small class="text-danger">{{ $message }}</small>
@@ -139,6 +140,7 @@
                                                 class="form-control"
                                                 value="{{ $workoutExercise->sets }}"
                                                 required
+                                                min="1"
                                             >
                                         </div>
                                     </div>
@@ -153,6 +155,7 @@
                                                 class="form-control"
                                                 value="{{ $workoutExercise->reps }}"
                                                 required
+                                                min="1"
                                             >
                                         </div>
                                     </div>
@@ -167,6 +170,7 @@
                                                 class="form-control"
                                                 value="{{ $workoutExercise->position }}"
                                                 required
+                                                min="1"
                                             >
                                         </div>
                                     </div>
@@ -215,7 +219,7 @@
                     <div class="form-group">
                         <label for="exercise_id">Exercise</label>
 
-                        <select name="exercise_id" id="exercise_id" class="form-control">
+                        <select name="exercise_id" id="exercise_id" class="form-control" required>
                             <option value="">Select an exercise</option>
 
                             @foreach ($exercises as $exercise)
@@ -235,7 +239,8 @@
                                 <label for="sets">Sets</label>
                                 <input type="number" name="sets" id="sets"
                                     class="form-control"
-                                    value="{{ old('sets', 3) }}">
+                                    value="{{ old('sets', 3) }}"
+                                    required min="1">
                             </div>
                         </div>
 
@@ -244,7 +249,8 @@
                                 <label for="reps">Reps</label>
                                 <input type="number" name="reps" id="reps"
                                     class="form-control"
-                                    value="{{ old('reps', 10) }}">
+                                    value="{{ old('reps', 10) }}"
+                                    required min="1">
                             </div>
                         </div>
 
@@ -253,7 +259,8 @@
                                 <label for="position">Position</label>
                                 <input type="number" name="position" id="position"
                                     class="form-control"
-                                    value="{{ old('position', ($workout->workoutExercises->max('position') ?? 0) + 1) }}">
+                                    value="{{ old('position', ($workout->workoutExercises->max('position') ?? 0) + 1) }}"
+                                    required min="1">
                             </div>
                         </div>
 
