@@ -185,16 +185,32 @@ class WorkoutController extends Controller
                 'workoutExercises.exercise'
             ])
             ->withCount('favouritedBy')
+            ->where(function ($query) {
+                $query->where('is_public', true)
+                    ->orWhere('user_id', auth()->id());
+            })
             ->findOrFail($id);
 
         return view('workouts.details', compact('workout'));
     }
 
-    public function favourite(int $id){
+    public function favourite(int $id)
+    {
         $workout = Workout::where('is_public', true)
+            ->where('user_id', '!=', auth()->id())
             ->findOrFail($id);
 
-        auth()->user()->favouriteWorkouts()->syncWithoutDetaching([$workout->id]);
+        $alreadyFavourited = auth()->user()
+            ->favouriteWorkouts()
+            ->where('workout_id', $workout->id)
+            ->exists();
+
+        if ($alreadyFavourited) {
+            return back()->with('success', 'Workout is already in your favourites!');
+        }
+
+        auth()->user()->favouriteWorkouts()
+            ->attach($workout->id);
 
         return back()->with('success', 'Workout added to favourites!');
     }
