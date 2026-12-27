@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Role;
 use App\Models\User;
+use App\Services\EmailValidationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
@@ -15,13 +17,35 @@ class AuthController extends Controller
     }
 
     // Handle registration
-    public function register(Request $request){
+    public function register(Request $request, EmailValidationService $emailValidationService){
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:255', 'unique:users,username'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
+
+        // Validate Email using Mailboxlayer
+        try{
+            $emailResult = $emailValidationService->validate($validated['email']);
+
+            if(
+                $emailResult['format_valid'] !== true ||
+                $emailResult['disposable'] === true ||
+                ($emailResult['status'] ?? null) === 'undeliverable'
+            ) {
+                return back()
+                ->withErrors(['email' => 'Please provide a valid, deliverable email address.'])
+                ->withInput($request->except(['password', 'password_confirmation']));
+            }
+
+        } catch (\Throwable $e) {
+            Log::warning('Mailboxlayer email validation failed: ' . $e->getMessage());
+
+            return back()
+                ->withErrors(['email' => 'Email validation is temporarily unavailable. Please try again later.'])
+                ->withInput($request->except(['password', 'password_confirmation']));
+        }
 
         $role = Role::where('name', 'User')->firstOrFail();
 
