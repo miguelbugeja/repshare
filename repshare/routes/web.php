@@ -18,9 +18,17 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Home Page
-    Route::get('/', function () {
-        return view('home');
-    });
+Route::get('/', function () {
+    return view('home');
+});
+
+// Workouts Index Page
+Route::get('/workouts', [WorkoutController::class, 'index'])
+    ->name('workouts.index');
+
+// Workout Details Page
+Route::get('/workouts/{id}/details', [WorkoutController::class, 'showDetails'])
+    ->name('workouts.details');
 
 // Unauthenticated Routes
 Route::middleware('guest')->group(function(){
@@ -63,20 +71,16 @@ Route::middleware('auth')->group(function(){
         ->name('profile.update');
 
     // Change Password Page
-    Route::get('/profile/change-password', [ProfileController::class, 'showChangePassword'])
+    Route::get('/profile/password', [ProfileController::class, 'showChangePassword'])
         ->name('profile.password.edit');
 
     // Change Password
-    Route::put('/profile/change-password', [ProfileController::class, 'changePassword'])
+    Route::put('/profile/password', [ProfileController::class, 'changePassword'])
         ->name('profile.password.update');
 
     // Exercises Index Page
     Route::get('/exercises', [ExerciseController::class, 'index'])
         ->name('exercise.index');
-
-    // Workouts Index Page
-    Route::get('/workouts', [WorkoutController::class, 'index'])
-        ->name('workouts.index');
 
     // Create Workout Page
     Route::get('workouts/create', [WorkoutController::class, 'showCreateWorkout'])
@@ -87,7 +91,7 @@ Route::middleware('auth')->group(function(){
         ->name('workouts.create');
 
     // User Workouts Page
-    Route::get('/workouts/my', [WorkoutController::class, 'myWorkouts'])
+    Route::get('/my-workouts', [WorkoutController::class, 'myWorkouts'])
         ->name('workouts.my');
 
     // Edit Workout Page
@@ -114,10 +118,6 @@ Route::middleware('auth')->group(function(){
     Route::delete('/workouts/{id}/exercises/{exerciseId}', [WorkoutController::class, 'removeExercise'])
         ->name('workouts.exercises.remove');
 
-    // Workout Details Page
-    Route::get('/workouts/{id}/details', [WorkoutController::class, 'showDetails'])
-        ->name('workouts.details');
-
     // Favourite Workout
     Route::post('/workouts/{id}/favourite', [WorkoutController::class, 'favourite'])
         ->name('workouts.favourite');
@@ -129,7 +129,7 @@ Route::middleware('auth')->group(function(){
 
 Route::middleware(['auth', 'admin'])->group(function() {
     // Admin Exercises Page
-    Route::get('/exercises/admin', [ExerciseController::class, 'manageExercises'])
+    Route::get('/admin/exercises', [ExerciseController::class, 'manageExercises'])
         ->name('exercise.admin');
 
     // Create Exercise Page
